@@ -1,0 +1,441 @@
+/* Estilos das telas do App Inatel (Vagas e Oportunidades).
+   As cores seguem as do styles_componente.css (azul Inatel #126ae2). */
+
+/* azul do Inatel (o mesmo das etiquetas das aulas) */
+:root {
+  --azul: #126ae2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eef2f6;
+  color: #1c1c1c;
+}
+
+.app {
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* ---------- topo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 56px;
+  background-color: var(--azul);
+  color: white;
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 19px;
+  text-align: center;
+}
+
+.topo-voltar {
+  position: absolute;
+  left: 8px;
+  display: flex;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ---------- conteúdo ---------- */
+.conteudo {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.container {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.container h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.container select,
+.container > button {
+  font-size: 14px;
+  padding: 7px 10px;
+  margin: 6px 6px 6px 0;
+}
+
+.container > button {
+  border: none;
+  border-radius: 500px;
+  padding: 8px 18px;
+  background-color: var(--azul);
+  color: white;
+  cursor: pointer;
+}
+
+.secao {
+  margin: 4px 0 10px;
+  font-size: 16px;
+}
+
+.p {
+  font-size: 13px;
+  margin: 4px 5px 10px;
+}
+
+.erro {
+  color: var(--nota_vermelha);
+  font-size: 13px;
+}
+
+/* ---------- etiquetas (mesmo formato das etiquetas das aulas) ---------- */
+.container .lables {
+  flex-wrap: wrap;
+}
+
+.lable-tipo,
+.lable-compativel,
+.lable-incompativel,
+.lable-status {
+  padding: 7px 15px;
+  margin-bottom: 10px;
+  margin-right: 10px;
+  border-radius: 500px;
+  text-align: center;
+}
+
+.lable-compativel {
+  background-color: var(--azul);
+}
+
+.lable-incompativel {
+  background-color: #8a8f98;
+}
+
+.lable-tipo,
+.lable-status {
+  border: 1.5px solid var(--azul);
+  color: var(--azul);
+  background-color: white;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.lable-status {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+}
+
+.lable-cheia {
+  background-color: var(--azul);
+  color: white;
+}
+
+.lable-cinza {
+  border-color: #8a8f98;
+  color: #5d636b;
+}
+
+/* ---------- login ---------- */
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.login {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.login-logo {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background-color: var(--azul);
+  color: white;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  margin: 14px 0 6px;
+}
+
+.login input {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 15px;
+  border: 1px solid #c6ccd4;
+  border-radius: 8px;
+}
+
+.login input:focus {
+  outline: 2px solid var(--azul);
+  border-color: transparent;
+}
+
+.exemplo {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: #e8f1fd;
+  font-size: 13px;
+}
+
+.exemplo p {
+  margin: 2px 0;
+}
+
+.exemplo button {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--azul);
+  border-radius: 500px;
+  background-color: white;
+  color: var(--azul);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---------- botões ---------- */
+.botao {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--azul);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  background-color: #b9bfc7;
+  cursor: not-allowed;
+}
+
+.botao-branco {
+  margin-top: 10px;
+  background-color: white;
+  color: var(--azul);
+  border: 1.5px solid var(--azul);
+}
+
+/* ---------- card de vagas no início ---------- */
+.card-vagas,
+.card-vaga {
+  cursor: pointer;
+}
+
+.card-vagas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid var(--azul);
+}
+
+.card-vagas > svg {
+  color: var(--azul);
+  flex-shrink: 0;
+}
+
+.card-vaga:hover,
+.card-vagas:hover {
+  box-shadow: 0 2px 10px rgba(18, 106, 226, 0.25);
+}
+
+/* ---------- vagas ---------- */
+.filtros {
+  display: flex;
+  gap: 10px;
+}
+
+.filtros select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #c6ccd4;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.combina {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.combina input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--azul);
+}
+
+.contador {
+  font-size: 13px;
+  color: #5d636b;
+  margin: 6px 0 12px;
+}
+
+.lista-vagas .titulo_aula {
+  white-space: normal;
+}
+
+/* ---------- detalhes da vaga ---------- */
+.detalhe-topo {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.detalhe-imagem {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background-color: var(--azul);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container h4 {
+  margin: 14px 0 2px;
+  font-size: 14px;
+}
+
+.container ul {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.acao {
+  margin-bottom: 16px;
+}
+
+/* ---------- candidatura enviada ---------- */
+.enviada {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.check {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  border: 3px solid var(--azul);
+  color: var(--azul);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resumo {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.resumo .p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+/* ---------- barra inferior ---------- */
+.barra-inferior {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  background-color: white;
+  border-top: 1px solid #dfe3e8;
+}
+
+.barra-inferior button {
+  flex: 1;
+  max-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 10px;
+  border: none;
+  background: none;
+  color: #8a8f98;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.barra-inferior button.ativo {
+  color: var(--azul);
+  font-weight: bold;
+}
+
+/* ---------- telas maiores (tablet e computador) ---------- */
+@media (min-width: 768px) {
+  .conteudo {
+    padding: 24px;
+  }
+
+  .lista-vagas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .lista-vagas .container {
+    margin-bottom: 0;
+  }
+
+  .topo h1 {
+    font-size: 21px;
+  }
+}
