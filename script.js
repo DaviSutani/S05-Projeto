@@ -396,15 +396,12 @@ class Aluno {
   }
 
   async consultarVagas() {
-    return VAGAS.map((dados) => new Vaga(dados));
+    return LISTA_VAGAS;
   }
 
-  filtrarVagas(vagas, tipo, area, somenteCompativeis) {
-    return vagas.filter(
-      (v) =>
-        (tipo === "todos" || v.tipo === tipo) &&
-        (area === "todas" || v.area === area) &&
-        (!somenteCompativeis || v.verificarCompatibilidade(this))
+  filtrarVagas(tipo, area) {
+    return LISTA_VAGAS.filter(
+      (v) => (tipo === "todos" || v.tipo === tipo) && (area === "todas" || v.area === area)
     );
   }
 
@@ -418,6 +415,9 @@ class Aluno {
     this.candidaturas.unshift({ vagaId: vaga.id, data: new Date(), status: "Em análise" });
   }
 }
+
+// vagas cadastradas, como objetos da classe Vaga
+const LISTA_VAGAS = VAGAS.map((dados) => new Vaga(dados));
 
 // ===================== FUNÇÕES DE APOIO =====================
 
@@ -593,7 +593,8 @@ function Vagas({ aluno, vagas, erro, filtros, setFiltros, abrirVaga, voltar }) {
   if (!vagas) return (<><Topo titulo="Vagas e Oportunidades" voltar={voltar} /><main className="conteudo"><p className="p">Carregando vagas...</p></main></>);
 
   const areas = [...new Set(vagas.map((v) => v.area))].sort();
-  const filtradas = aluno.filtrarVagas(vagas, tipo, area, somenteCompativeis);
+  let filtradas = aluno.filtrarVagas(tipo, area);
+  if (somenteCompativeis) filtradas = filtradas.filter((v) => v.verificarCompatibilidade(aluno));
   const texto = somenteCompativeis
     ? `${filtradas.length} ${filtradas.length === 1 ? "vaga compatível" : "vagas compatíveis"}`
     : `${filtradas.length} ${filtradas.length === 1 ? "vaga" : "vagas"}`;
@@ -730,8 +731,34 @@ function MinhasCandidaturas({ aluno, vagas, voltar }) {
 
 // ===================== APP =====================
 
+// Login salvo (HTA 1.1): ao recarregar a página o aluno continua logado.
+// Fica salvo só enquanto a aba estiver aberta.
+function lerLoginSalvo() {
+  try {
+    return sessionStorage.getItem("matricula");
+  } catch {
+    return null;
+  }
+}
+
+function salvarLogin(matricula) {
+  try {
+    sessionStorage.setItem("matricula", matricula);
+  } catch {
+    // sem armazenamento: o login vale só até recarregar
+  }
+}
+
+function criarAluno(matricula) {
+  usuario.matricula = matricula;
+  return new Aluno(Number(matricula), usuario.nome, "Engenharia de Software", 1);
+}
+
 function App() {
-  const [aluno, setAluno] = useState(null);
+  const [aluno, setAluno] = useState(() => {
+    const salva = lerLoginSalvo();
+    return salva ? criarAluno(salva) : null;
+  });
   const [tela, setTela] = useState("inicio");
   const [vagas, setVagas] = useState(null);
   const [erro, setErro] = useState("");
@@ -748,8 +775,8 @@ function App() {
   }, [aluno]);
 
   function entrar(matricula) {
-    usuario.matricula = matricula;
-    setAluno(new Aluno(Number(matricula), usuario.nome, "Engenharia de Software", 1));
+    salvarLogin(matricula);
+    setAluno(criarAluno(matricula));
   }
 
   function irPara(nome) {
